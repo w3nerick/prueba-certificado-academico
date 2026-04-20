@@ -51,6 +51,7 @@ contract PruebaCertificadoAcademico is ERC721, AccessControl {
     event CertificateRevoked(uint256 indexed tokenId, address indexed issuer, string reason);
 
     error NotInstitution();
+    error InstitutionNotActive();
     error CertificateDoesNotExist();
     error AlreadyRevoked();
     error NotIssuingInstitution();
@@ -107,6 +108,7 @@ contract PruebaCertificadoAcademico is ERC721, AccessControl {
         string calldata extraData
     ) external returns (uint256 tokenId) {
         if (!hasRole(INSTITUTION_ROLE, msg.sender)) revert NotInstitution();
+        if (!institutions[msg.sender].active) revert InstitutionNotActive();
         if (student == address(0)) revert InvalidAddress();
         if (cedulaHash == bytes32(0)) revert EmptyField();
         if (bytes(studentName).length == 0) revert EmptyField();
@@ -192,6 +194,14 @@ contract PruebaCertificadoAcademico is ERC721, AccessControl {
 
     function totalCertificates() external view returns (uint256) {
         return _nextTokenId - 1;
+    }
+
+    /// @notice Esquema canonico de hashing para cedulas. Incluye `address(this)` como salt
+    ///         para impedir que rainbow tables de cedulas sean reutilizables entre deploys.
+    /// @dev Este es el hash que debe almacenarse en `Certificate.cedulaHash`. El frontend
+    ///      debe reproducir exactamente `keccak256(abi.encodePacked(cedula, address(contract)))`.
+    function hashCedula(string calldata cedula) external view returns (bytes32) {
+        return keccak256(abi.encodePacked(cedula, address(this)));
     }
 
     // ---------- Soulbound ----------

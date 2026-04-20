@@ -18,8 +18,12 @@ module.exports = {
     compilerSource: "npm",
   },
   networks: {
-    hardhat: {
+    // Red EVM en memoria para tests unitarios (rapida, sin dependencias).
+    hardhat: {},
+    // Red de pruebas local PolkaVM (requiere `npx hardhat node` con plugin polkadot).
+    localPolkaVM: {
       polkavm: true,
+      url: "http://127.0.0.1:8545",
     },
     paseoAssetHub: {
       polkavm: true,
