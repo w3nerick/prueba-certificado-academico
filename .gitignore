@@ -1,0 +1,32 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+
+# Hardhat
+cache/
+artifacts/
+typechain-types/
+
+# PolkaVM artifacts
+*.polkavm
+
+# Frontend
+frontend/dist/
+frontend/node_modules/
+frontend/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log
+
+# Deploy outputs
+deployments/
+deployed-address.json
